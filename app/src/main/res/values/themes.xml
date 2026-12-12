@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.Faiq" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#14110A</item>
+        <item name="android:statusBarColor">#14110A</item>
+        <item name="android:navigationBarColor">#14110A</item>
+    </style>
+    <style name="Theme.Faiq.Transparent" parent="@android:style/Theme.Translucent.NoTitleBar" />
+</resources>
