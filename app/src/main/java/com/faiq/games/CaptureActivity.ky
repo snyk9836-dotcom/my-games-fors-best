@@ -1,0 +1,25 @@
+package com.faiq.games
+
+import android.app.Activity
+import android.content.Intent
+import android.media.projection.MediaProjectionManager
+import android.os.Bundle
+import android.widget.Toast
+
+/** Transparent activity that shows Android's mandatory screen-capture consent dialog, then starts the recorder. */
+@Suppress("DEPRECATION")
+class CaptureActivity : Activity() {
+    override fun onCreate(b: Bundle?) {
+        super.onCreate(b)
+        startActivityForResult(getSystemService(MediaProjectionManager::class.java).createScreenCaptureIntent(), 1)
+    }
+
+    override fun onActivityResult(req: Int, res: Int, data: Intent?) {
+        super.onActivityResult(req, res, data)
+        if (res == RESULT_OK && data != null) {
+            startForegroundService(Intent(this, RecorderService::class.java).setAction(RecorderService.ACTION_START)
+                .putExtra("code", res).putExtra("data", data).putExtra("delay", intent.getIntExtra("delay", 0)))
+        } else Toast.makeText(this, "تم إلغاء التسجيل", Toast.LENGTH_SHORT).show()
+        finish()
+    }
+}
